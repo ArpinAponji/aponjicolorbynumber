@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global catch-all to prevent unauthenticated access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data) {
+      return data.uid is string &&
+             data.uid.size() <= 128 &&
+             data.credits is int &&
+             data.credits >= 0 &&
+             (!('imagesGenerated' in data) || (data.imagesGenerated is int && data.imagesGenerated >= 0));
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data);
+    }
+
+    match /settings/{settingsId} {
+      allow read: if true;
+      allow write: if isSignedIn() && request.auth.token.email == 'arpinaponji5@gmail.com' && request.auth.token.email_verified == true;
+    }
+  }
+}

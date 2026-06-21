@@ -1,0 +1,6 @@
+{
+  "name": "Aponji Color by Number",
+  "description": "Upload any image and easily convert it into a color-by-number worksheet. Enjoy interactive digital coloring with customizable grids, zoom tools, palettes, and printable outlines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

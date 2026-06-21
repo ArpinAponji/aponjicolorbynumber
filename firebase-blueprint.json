@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account containing their credits and status",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "credits": { "type": "integer" },
+        "imagesGenerated": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastCheckIn": { "type": "string" }
+      },
+      "required": ["uid", "credits"]
+    },
+    "PayoutConfig": {
+      "title": "PayoutConfig",
+      "description": "Global merchant payout configurations set by the app owner",
+      "type": "object",
+      "properties": {
+        "selectedGatewayType": { "type": "string" },
+        "stripePublishableKey": { "type": "string" },
+        "stripeSecretKey": { "type": "string" },
+        "payoneerEmail": { "type": "string" },
+        "usdBankRouting": { "type": "string" },
+        "usdBankAccount": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "updatedBy": { "type": "string" }
+      },
+      "required": ["selectedGatewayType", "usdBankAccount"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile with credit limit"
+    },
+    "/settings/{settingsId}": {
+      "schema": "PayoutConfig",
+      "description": "Global settings for direct bank payouts and gateways"
+    }
+  }
+}
